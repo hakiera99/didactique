@@ -42,13 +42,13 @@
         <script src="data/Ecoles_4.js"></script>
         <script src="data/Aires_protegees_5.js"></script>
         <script src="data/Domaines_bioclimatiques_6.js"></script>
-        <script src="data/Batiments__7.js"></script>
+        <script src="data/Batiments_villages_7.js"></script>
         <script src="data/Communautes_popul2025_8.js"></script>
         <script src="data/Chemins_forestiers_9.js"></script>
         <script src="data/Toponymes_innus_10.js"></script>
-        <script src="data/Equipements__11.js"></script>
+        <script src="data/Equipements_villages_11.js"></script>
         <script src="data/Territoires_nordiques_12.js"></script>
-        <script src="data/_nordiques_13.js"></script>
+        <script src="data/Villages_nordiques_13.js"></script>
         <script src="data/Rivieres_nordiques_14.js"></script>
         <script src="data/Traffic_maritime_nord_15.js"></script>
         <script src="data/categories_terres_nunavik_16.js"></script>
@@ -1252,7 +1252,7 @@
         });
         bounds_group.addLayer(layer_Domaines_bioclimatiques_6);
         // map.addLayer(layer_Domaines_bioclimatiques_6);
-        function pop_Batiments__7(feature, layer) {
+        function pop_Batiments_villages_7(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? autolinker.link(String(feature.properties['OBJECTID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1301,9 +1301,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Batiments__7_0() {
+        function style_Batiments_villages_7_0() {
             return {
-                pane: 'pane_Batiments__7',
+                pane: 'pane_Batiments_villages_7',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -1316,20 +1316,20 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_Batiments__7');
-        map.getPane('pane_Batiments__7').style.zIndex = 407;
-        map.getPane('pane_Batiments__7').style['mix-blend-mode'] = 'normal';
-        var layer_Batiments__7 = new L.geoJson(json_Batiments__7, {
+        map.createPane('pane_Batiments_villages_7');
+        map.getPane('pane_Batiments_villages_7').style.zIndex = 407;
+        map.getPane('pane_Batiments_villages_7').style['mix-blend-mode'] = 'normal';
+        var layer_Batiments_villages_7 = new L.geoJson(json_Batiments_villages_7, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Batiments__7',
-            layerName: 'layer_Batiments__7',
-            pane: 'pane_Batiments__7',
-            onEachFeature: pop_Batiments__7,
-            style: style_Batiments__7_0,
+            dataVar: 'json_Batiments_villages_7',
+            layerName: 'layer_Batiments_villages_7',
+            pane: 'pane_Batiments_villages_7',
+            onEachFeature: pop_Batiments_villages_7,
+            style: style_Batiments_villages_7_0,
         });
-        bounds_group.addLayer(layer_Batiments__7);
-       map.addLayer(layer_Batiments_villages_7);
+        bounds_group.addLayer(layer_Batiments_villages_7);
+        // map.addLayer(layer_Batiments_villages_7);
         function pop_Communautes_popul2025_8(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -1762,7 +1762,7 @@
             style: style_Traffic_maritime_nord_15_0,
         });
         bounds_group.addLayer(layer_Traffic_maritime_nord_15);
-        map.addLayer(layer_Traffic_maritime_nord_15);
+        // map.addLayer(layer_Traffic_maritime_nord_15);
         function pop_categories_terres_nunavik_16(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
