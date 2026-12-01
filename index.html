@@ -55,7 +55,7 @@
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[47.17143970323322,-101.01651714948433],[85.57254882447656,-31.719970235240666]]);
+        }).fitBounds([[44.99, -79.77], [62.59, -57.10]]);   // province de Québec au complet
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -659,7 +659,7 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Aires_protegees_5_0(feature) {
+        Aires_protegees_5: 22 function style_Aires_protegees_5_0(feature) {
             switch(String(feature.properties['g_desig_gr'])) {
                 case 'Autres mesures de conservation efficaces':
                     return {
@@ -671,7 +671,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(42,190,210,1.0)',
                 interactive: true,
             }
@@ -686,7 +686,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(78,221,26,1.0)',
                 interactive: true,
             }
@@ -701,7 +701,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(26,157,239,1.0)',
                 interactive: true,
             }
@@ -716,7 +716,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(176,30,225,1.0)',
                 interactive: true,
             }
@@ -731,7 +731,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(185,226,19,1.0)',
                 interactive: true,
             }
@@ -746,7 +746,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(219,58,128,1.0)',
                 interactive: true,
             }
@@ -761,7 +761,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(203,96,29,1.0)',
                 interactive: true,
             }
@@ -776,7 +776,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(216,96,182,1.0)',
                 interactive: true,
             }
@@ -791,7 +791,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(26,214,183,1.0)',
                 interactive: true,
             }
@@ -806,7 +806,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(62,204,142,1.0)',
                 interactive: true,
             }
@@ -821,7 +821,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(231,98,229,1.0)',
                 interactive: true,
             }
@@ -836,7 +836,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(33,45,209,1.0)',
                 interactive: true,
             }
@@ -851,7 +851,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(200,160,87,1.0)',
                 interactive: true,
             }
@@ -866,7 +866,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(213,196,13,1.0)',
                 interactive: true,
             }
@@ -881,7 +881,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(45,110,232,1.0)',
                 interactive: true,
             }
@@ -896,7 +896,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(215,98,85,1.0)',
                 interactive: true,
             }
@@ -911,7 +911,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(32,220,88,1.0)',
                 interactive: true,
             }
@@ -926,7 +926,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(145,226,51,1.0)',
                 interactive: true,
             }
@@ -941,7 +941,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(238,128,146,1.0)',
                 interactive: true,
             }
@@ -956,7 +956,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(151,78,235,1.0)',
                 interactive: true,
             }
@@ -971,7 +971,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(88,58,207,1.0)',
                 interactive: true,
             }
@@ -986,7 +986,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(61,228,64,1.0)',
                 interactive: true,
             }
@@ -1050,7 +1050,7 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Domaines_bioclimatiques_6_0(feature) {
+        Domaines_bioclimatiques_6: 12 function style_Domaines_bioclimatiques_6_0(feature) {
             switch(String(feature.properties['g_nom'])) {
                 case 'Érablière à bouleau jaune':
                     return {
@@ -1062,7 +1062,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(242,249,15,1.0)',
                 interactive: true,
             }
@@ -1077,7 +1077,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(131,86,14,1.0)',
                 interactive: true,
             }
@@ -1092,7 +1092,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(182,227,111,1.0)',
                 interactive: true,
             }
@@ -1107,7 +1107,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(35,114,204,1.0)',
                 interactive: true,
             }
@@ -1122,7 +1122,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(126,235,215,1.0)',
                 interactive: true,
             }
@@ -1137,7 +1137,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(89,145,90,1.0)',
                 interactive: true,
             }
@@ -1152,7 +1152,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(31,120,180,1.0)',
                 interactive: true,
             }
@@ -1167,7 +1167,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(45,246,129,1.0)',
                 interactive: true,
             }
@@ -1182,7 +1182,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(227,118,223,1.0)',
                 interactive: true,
             }
@@ -1197,7 +1197,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(210,222,238,1.0)',
                 interactive: true,
             }
@@ -1212,7 +1212,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(253,191,111,1.0)',
                 interactive: true,
             }
@@ -1227,7 +1227,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(98,207,211,1.0)',
                 interactive: true,
             }
@@ -1297,7 +1297,7 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Batiments_villages_7_0() {
+        Batiments_villages_7: 1 function style_Batiments_villages_7_0() {
             return {
                 pane: 'pane_Batiments_villages_7',
                 opacity: 1,
@@ -1307,7 +1307,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(198,37,101,1.0)',
                 interactive: true,
             }
@@ -1325,7 +1325,7 @@
             style: style_Batiments_villages_7_0,
         });
         bounds_group.addLayer(layer_Batiments_villages_7);
-        map.addLayer(layer_Batiments_villages_7);
+        // map.addLayer(layer_Batiments_villages_7);
         function pop_Communautes_popul2025_8(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -1595,7 +1595,7 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Equipements_villages_11_0() {
+        Equipements_villages_11: 1 function style_Equipements_villages_11_0() {
             return {
                 pane: 'pane_Equipements_villages_11',
                 opacity: 1,
@@ -1605,7 +1605,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(152,131,85,1.0)',
                 interactive: true,
             }
@@ -1627,7 +1627,7 @@
         function pop_Territoires_nordiques_12(feature, layer) {
         }
 
-        function style_Territoires_nordiques_12_0() {
+        Territoires_nordiques_12: 1 function style_Territoires_nordiques_12_0() {
             return {
                 pane: 'pane_Territoires_nordiques_12',
                 opacity: 1,
@@ -1637,7 +1637,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(114,155,111,1.0)',
                 interactive: true,
             }
@@ -1670,7 +1670,7 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Villages_nordiques_13_0() {
+        Villages_nordiques_13: 1 function style_Villages_nordiques_13_0() {
             return {
                 pane: 'pane_Villages_nordiques_13',
                 opacity: 1,
@@ -1680,7 +1680,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(141,90,153,1.0)',
                 interactive: true,
             }
@@ -1698,7 +1698,7 @@
             style: style_Villages_nordiques_13_0,
         });
         bounds_group.addLayer(layer_Villages_nordiques_13);
-       // map.addLayer(layer_Villages_nordiques_13);
+        map.addLayer(layer_Villages_nordiques_13);
         function pop_Rivieres_nordiques_14(feature, layer) {
         }
 
@@ -1728,7 +1728,7 @@
             style: style_Rivieres_nordiques_14_0,
         });
         bounds_group.addLayer(layer_Rivieres_nordiques_14);
-        map.addLayer(layer_Rivieres_nordiques_14);
+        // map.addLayer(layer_Rivieres_nordiques_14);
         function pop_Traffic_maritime_nord_15(feature, layer) {
         }
 
@@ -1758,7 +1758,7 @@
             style: style_Traffic_maritime_nord_15_0,
         });
         bounds_group.addLayer(layer_Traffic_maritime_nord_15);
-        map.addLayer(layer_Traffic_maritime_nord_15);
+        // map.addLayer(layer_Traffic_maritime_nord_15);
         function pop_categories_terres_nunavik_16(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -1772,7 +1772,7 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_categories_terres_nunavik_16_0(feature) {
+        categories_terres_nunavik_16: 9 function style_categories_terres_nunavik_16_0(feature) {
             switch(String(feature.properties['DE_TSJP'])) {
                 case 'Terre de categorie I':
                     return {
@@ -1784,7 +1784,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(80,194,140,1.0)',
                 interactive: true,
             }
@@ -1799,7 +1799,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(223,115,201,1.0)',
                 interactive: true,
             }
@@ -1814,7 +1814,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(154,75,223,1.0)',
                 interactive: true,
             }
@@ -1829,7 +1829,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(228,16,111,1.0)',
                 interactive: true,
             }
@@ -1844,7 +1844,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(92,105,185,1.0)',
                 interactive: true,
             }
@@ -1859,7 +1859,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(233,152,58,1.0)',
                 interactive: true,
             }
@@ -1874,7 +1874,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(255,246,0,1.0)',
                 interactive: true,
             }
@@ -1889,7 +1889,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(122,231,251,1.0)',
                 interactive: true,
             }
@@ -1904,7 +1904,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.3,
                 fillColor: 'rgba(104,209,235,1.0)',
                 interactive: true,
             }
