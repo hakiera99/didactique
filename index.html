@@ -89,6 +89,7 @@
         <script src="data/Rivieres_nordiques_14.js"></script>
         <script src="data/Traffic_maritime_nord_15.js"></script>
         <script src="data/categories_terres_nunavik_16.js"></script>
+        <script src="data/Photos_Nord.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
@@ -206,25 +207,37 @@
             attribution: 'Photos obliques du Nord &copy; MRNF, Gouvernement du Québec'
         });
         // Masquée à l'ouverture (activable dans la légende)
-        // Clic sur la carte quand la couche est affichée : fiche de la photo (aperçu, date, lien)
+        // Clic sur la carte quand la couche est affichée : photo la plus proche (à moins de 10 px).
+        // Le serveur du MRNF interdit l'affichage de ses fiches dans un cadre ; on utilise donc
+        // la liste des photos (data/Photos_Nord.js, extraite de son service WFS) et on affiche l'image directement.
         map.on('click', function (e) {
-            if (!map.hasLayer(layer_PhotosNord)) { return; }
-            var taille = map.getSize();
-            var b = map.getBounds();
-            var sw = map.options.crs.project(b.getSouthWest());
-            var ne = map.options.crs.project(b.getNorthEast());
-            var pt = map.latLngToContainerPoint(e.latlng).round();
-            var params = {
-                SERVICE: 'WMS', VERSION: '1.3.0', REQUEST: 'GetFeatureInfo',
-                LAYERS: 'nord_photo_oblique', QUERY_LAYERS: 'nord_photo_oblique', STYLES: '',
-                CRS: 'EPSG:3857', BBOX: [sw.x, sw.y, ne.x, ne.y].join(','),
-                WIDTH: taille.x, HEIGHT: taille.y, I: pt.x, J: pt.y,
-                INFO_FORMAT: 'text/html', FEATURE_COUNT: 1
-            };
-            var url = wms_url_MRNF + L.Util.getParamString(params);
-            L.popup({ maxWidth: 360 })
-                .setLatLng(e.latlng)
-                .setContent('<iframe src="' + url + '" style="width:340px; height:380px; border:0;"></iframe>')
+            if (!map.hasLayer(layer_PhotosNord) || typeof photos_nord === 'undefined') { return; }
+            var clic = map.latLngToContainerPoint(e.latlng);
+            var meilleure = null, dMin = 10 * 10;   // tolérance de 10 pixels
+            var vue = map.getBounds().pad(0.05);
+            for (var i = 0; i < photos_nord.length; i++) {
+                var ph = photos_nord[i];
+                if (ph[1] < vue.getSouth() || ph[1] > vue.getNorth() || ph[0] < vue.getWest() || ph[0] > vue.getEast()) { continue; }
+                var p = map.latLngToContainerPoint([ph[1], ph[0]]);
+                var d = (p.x - clic.x) * (p.x - clic.x) + (p.y - clic.y) * (p.y - clic.y);
+                if (d < dMin) { dMin = d; meilleure = ph; }
+            }
+            if (!meilleure) { return; }
+            var url = photos_nord_prefixe + meilleure[2];
+            var dt = String(meilleure[3] || '');
+            var date = dt.length === 8 ? dt.slice(0, 4) + '-' + dt.slice(4, 6) + '-' + dt.slice(6, 8) : dt;
+            L.popup({ maxWidth: 340 })
+                .setLatLng([meilleure[1], meilleure[0]])
+                .setContent(
+                    '<div style="width:320px">' +
+                    '<a href="' + url + '" target="_blank" rel="noopener">' +
+                    '<img src="' + url + '" alt="Chargement de la photo…" style="width:320px; min-height:60px; display:block; background:#eee;"></a>' +
+                    '<table style="margin-top:4px">' +
+                    '<tr><th scope="row">Date</th><td>' + date + '</td></tr>' +
+                    '<tr><th scope="row">Position</th><td>' + meilleure[1].toFixed(4) + ' N, ' + (-meilleure[0]).toFixed(4) + ' O</td></tr>' +
+                    '</table>' +
+                    '<small>Photo pleine résolution (environ 8 Mo) : cliquez sur l\'image. Source : MRNF, Gouvernement du Québec.</small>' +
+                    '</div>')
                 .openOn(map);
         });
         function pop_Routes_1(feature, layer) {
