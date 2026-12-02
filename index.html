@@ -191,6 +191,42 @@
         });
         layer_OSMStandard_0;
         map.addLayer(layer_OSMStandard_0);
+
+        // Couche WMS du MRNF : banque de photos obliques du Nord québécois
+        var wms_url_MRNF = 'https://geoegl.msp.gouv.qc.ca/ws/mffpecofor.fcgi';
+        map.createPane('pane_PhotosNord');
+        map.getPane('pane_PhotosNord').style.zIndex = 420;
+        var layer_PhotosNord = L.tileLayer.wms(wms_url_MRNF, {
+            pane: 'pane_PhotosNord',
+            layers: 'nord_photo_oblique',
+            styles: '',
+            format: 'image/png',
+            transparent: true,
+            version: '1.3.0',
+            attribution: 'Photos obliques du Nord &copy; MRNF, Gouvernement du Québec'
+        });
+        // Masquée à l'ouverture (activable dans la légende)
+        // Clic sur la carte quand la couche est affichée : fiche de la photo (aperçu, date, lien)
+        map.on('click', function (e) {
+            if (!map.hasLayer(layer_PhotosNord)) { return; }
+            var taille = map.getSize();
+            var b = map.getBounds();
+            var sw = map.options.crs.project(b.getSouthWest());
+            var ne = map.options.crs.project(b.getNorthEast());
+            var pt = map.latLngToContainerPoint(e.latlng).round();
+            var params = {
+                SERVICE: 'WMS', VERSION: '1.3.0', REQUEST: 'GetFeatureInfo',
+                LAYERS: 'nord_photo_oblique', QUERY_LAYERS: 'nord_photo_oblique', STYLES: '',
+                CRS: 'EPSG:3857', BBOX: [sw.x, sw.y, ne.x, ne.y].join(','),
+                WIDTH: taille.x, HEIGHT: taille.y, I: pt.x, J: pt.y,
+                INFO_FORMAT: 'text/html', FEATURE_COUNT: 1
+            };
+            var url = wms_url_MRNF + L.Util.getParamString(params);
+            L.popup({ maxWidth: 360 })
+                .setLatLng(e.latlng)
+                .setContent('<iframe src="' + url + '" style="width:340px; height:380px; border:0;"></iframe>')
+                .openOn(map);
+        });
         function pop_Routes_1(feature, layer) {
             var popupContent = '<table>\
                 </table>';
@@ -1671,6 +1707,7 @@
         bounds_group.addLayer(layer_categories_terres_nunavik_16);
         // map.addLayer(layer_categories_terres_nunavik_16);
         var overlaysTree = [
+            {label: 'Photos obliques du Nord (MRNF)', layer: layer_PhotosNord, collapsed: true, children: [{label: '<img src="https://geoegl.msp.gouv.qc.ca/ws/mffpecofor.fcgi?version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=nord_photo_oblique&format=image/png&STYLE=default" />'}]},
             {label: 'categories_terres_nunavik', layer: layer_categories_terres_nunavik_16, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieI0.png" /></td><td>Terre de categorie I</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIspeciale1.png" /></td><td>Terre de categorie I-speciale</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIA2.png" /></td><td>Terre de categorie IA</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIB3.png" /></td><td>Terre de categorie IB</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIBN4.png" /></td><td>Terre de categorie IB-N</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIBspeciale5.png" /></td><td>Terre de categorie IB-speciale</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieII6.png" /></td><td>Terre de categorie II</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIIN7.png" /></td><td>Terre de categorie II-N</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_8.png" /></td><td></td></tr></table>'}]},
             {label: '<img src="legend/Traffic_maritime_nord_15.png" /> Traffic_maritime_nord', layer: layer_Traffic_maritime_nord_15},
             {label: '<img src="legend/Rivieres_nordiques_14.png" /> Rivieres_nordiques', layer: layer_Rivieres_nordiques_14},
