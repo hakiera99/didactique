@@ -31,6 +31,17 @@
         /* La taille augmente quand on zoome */
         .zoom-moyen .icone-ecole i  { font-size: 11px; }   /* zoom 7 à 9 */
         .zoom-proche .icone-ecole i { font-size: 16px; }   /* zoom 10 et plus */
+        /* Icône d'avion noir (Font Awesome « plane ») pour Transport_aerien, centrée sur le point */
+        .icone-avion { background: none; border: none; }
+        .icone-avion i {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            color: #000;
+            text-shadow: 0 0 2px #fff, 0 0 2px #fff;   /* halo blanc pour rester lisible */
+            font-size: 10px;            /* vue du Québec au complet */
+        }
+        .zoom-moyen .icone-avion i  { font-size: 13px; }   /* zoom 7 à 9 */
+        .zoom-proche .icone-avion i { font-size: 18px; }   /* zoom 10 et plus */
         /* Grappes d'écoles : pastille jaune avec le nombre d'écoles */
         .grappe-ecoles { background: none; border: none; }
         .grappe-ecoles div {
@@ -346,7 +357,14 @@
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_Transport_aerien_3_0(feature));
+                return L.marker(latlng, {
+                    pane: 'pane_Transport_aerien_3',
+                    icon: L.divIcon({
+                        className: 'icone-avion',
+                        html: '<i class="fas fa-plane"></i>',
+                        iconSize: null
+                    })
+                });
             },
         });
         bounds_group.addLayer(layer_Transport_aerien_3);
@@ -1666,7 +1684,7 @@
             {label: 'Domaines_bioclimatiques', layer: layer_Domaines_bioclimatiques_6, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Érablièreàbouleaujaune0.png" /></td><td>Érablière à bouleau jaune</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Érablièreàcaryercordiforme1.png" /></td><td>Érablière à caryer cordiforme</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Érablièreàtilleul2.png" /></td><td>Érablière à tilleul</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_GolfeduSaintLaurent3.png" /></td><td>Golfe du Saint-Laurent</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Pessièreàlichens4.png" /></td><td>Pessière à lichens</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Pessièreàmousses5.png" /></td><td>Pessière à mousses</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Sapinièreàbouleaublanc6.png" /></td><td>Sapinière à bouleau blanc</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Sapinièreàbouleaujaune7.png" /></td><td>Sapinière à bouleau jaune</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Toundraarctiquearbustive8.png" /></td><td>Toundra arctique arbustive</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Toundraarctiqueherbacée9.png" /></td><td>Toundra arctique herbacée</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Toundraforestière10.png" /></td><td>Toundra forestière</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_11.png" /></td><td></td></tr></table>'}]},
             {label: 'Aires_protegees', layer: layer_Aires_protegees_5, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Autresmesuresdeconservationefficaces0.png" /></td><td>Autres mesures de conservation efficaces</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Écosystèmeforestierexceptionnel1.png" /></td><td>Écosystème forestier exceptionnel</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Habitatduneespècefloristiquemenacéeouvulnérable2.png" /></td><td>Habitat d\'une espèce floristique menacée ou vulnérable</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Habitatfaunique3.png" /></td><td>Habitat faunique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Milieunatureldeconservationvolontaire4.png" /></td><td>Milieu naturel de conservation volontaire</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcdelaCommissiondelacapitalenationaleCanada5.png" /></td><td>Parc de la Commission de la capitale nationale (Canada)</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcmarinduSaguenaySaintLaurent6.png" /></td><td>Parc marin du Saguenay - Saint-Laurent</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcnationalduQuébec7.png" /></td><td>Parc national du Québec</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcnationaletréservedeparcnationalduCanada8.png" /></td><td>Parc national et réserve de parc national du Canada</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Paysagehumanisé9.png" /></td><td>Paysage humanisé</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Refugebiologique10.png" /></td><td>Refuge biologique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Refugedoiseauxmigrateurs11.png" /></td><td>Refuge d\'oiseaux migrateurs</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Refugefaunique12.png" /></td><td>Refuge faunique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réserveaquatique13.png" /></td><td>Réserve aquatique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservedebiodiversité14.png" /></td><td>Réserve de biodiversité</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservedeterritoireauxfinsdaireprotégée15.png" /></td><td>Réserve de territoire aux fins d\'aire protégée</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réserveécologique16.png" /></td><td>Réserve écologique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservemarine17.png" /></td><td>Réserve marine</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservenationaledefaune18.png" /></td><td>Réserve nationale de faune</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservenaturellereconnue19.png" /></td><td>Réserve naturelle reconnue</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Territoiremisenréserve20.png" /></td><td>Territoire mis en réserve</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_21.png" /></td><td></td></tr></table>'}]},
             {label: '<i class="fas fa-school" style="color:rgb(229,182,54); text-shadow:0 0 1px #232323;"></i> Ecoles', layer: cluster_Ecoles_4},
-            {label: '<img src="legend/Transport_aerien_3.png" /> Transport_aerien', layer: layer_Transport_aerien_3},
+            {label: '<i class="fas fa-plane" style="color:#000;"></i> Transport_aerien', layer: layer_Transport_aerien_3},
             {label: 'Traite_moderne<br /><table><tr><td style="text-align: center;"><img src="legend/Traite_moderne_2_0.png" /></td><td></td></tr></table>', layer: layer_Traite_moderne_2},
             {label: '<img src="legend/Routes_1.png" /> Routes', layer: layer_Routes_1},
             {label: "OSM Standard", layer: layer_OSMStandard_0, radioGroup: 'bm' },]
