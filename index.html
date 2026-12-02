@@ -205,11 +205,26 @@
             transparent: true,
             version: '1.3.0',
             // Filtre : uniquement les photos prises de 2011 à 2015 (champ DATE au format AAAAMMJJ)
-            FILTER: '<Filter><PropertyIsBetween><PropertyName>DATE</PropertyName>' +
+            // ET situées dans le Nunavik (Québec au nord du 55e parallèle ; contour simplifié en EPSG:3857)
+            FILTER: '<Filter><And>' +
+                    '<PropertyIsBetween><PropertyName>DATE</PropertyName>' +
                     '<LowerBoundary><Literal>20110101</Literal></LowerBoundary>' +
                     '<UpperBoundary><Literal>20151231</Literal></UpperBoundary>' +
-                    '</PropertyIsBetween></Filter>',
-            attribution: 'Photos obliques du Nord (2011-2015) &copy; MRNF, Gouvernement du Québec'
+                    '</PropertyIsBetween>' +
+                    '<Intersects><PropertyName>msGeometry</PropertyName>' +
+                    '<gml:Polygon xmlns:gml="http://www.opengis.net/gml" srsName="EPSG:3857"><gml:outerBoundaryIs><gml:LinearRing><gml:coordinates>' +
+                    '-8759276,8101482 -8755989,8177702 -8687647,8257472 -8669207,8353766 -8633039,8368417 -8656020,8404358 -8647707,8445393 -8678135,8550577 ' +
+                    '-8716786,8575190 -8675981,8659420 -8664168,8757000 -8704653,8818200 -8714173,8922766 -8701136,8962945 -8628602,9023456 -8337994,8941111 ' +
+                    '-8202014,8997775 -7956609,8786055 -7960826,8707089 -7941090,8686471 -7807060,8671064 -7785236,8609631 -7752325,8666716 -7730092,8659465 ' +
+                    '-7710797,8583417 -7749996,8505285 -7725872,8328848 -7741019,8274999 -7703369,8272488 -7682969,8181493 -7608682,8160095 -7593923,8105858 ' +
+                    '-7533226,8083491 -7522840,8039312 -7429166,8096644 -7404295,8161100 -7366601,8153151 -7328061,8208990 -7329528,8250498 -7297673,8304795 ' +
+                    '-7304051,8357150 -7261661,8403738 -7224689,8501859 -7164602,8480294 -7083089,8281747 -6994118,8157291 -6988743,8095385 -6957273,8087083 ' +
+                    '-6958003,8027301 -6881700,7956449 -6891121,7868071 -6871247,7825586 -6820815,7793228 -6818200,7745221 -6852373,7722803 -6860878,7643166 ' +
+                    '-6821426,7621798 -6789218,7549404 -6710320,7530749 -6692548,7435041 -6582020,7426379 -6552089,7373397 -6557658,7361866 -8744547,7361866 ' +
+                    '-8746453,7377835 -8639090,7458289 -8548361,7578785 -8531952,7719161 -8541906,7811977 -8592176,7936974 -8759276,8101482' +
+                    '</gml:coordinates></gml:LinearRing></gml:outerBoundaryIs></gml:Polygon></Intersects>' +
+                    '</And></Filter>',
+            attribution: 'Photos obliques du Nunavik (2011-2015) &copy; MRNF, Gouvernement du Québec'
         });
         // Masquée à l'ouverture (activable dans la légende)
         // Clic sur la carte quand la couche est affichée : photo la plus proche (à moins de 10 px).
@@ -1725,7 +1740,7 @@
         bounds_group.addLayer(layer_categories_terres_nunavik_16);
         // map.addLayer(layer_categories_terres_nunavik_16);
         var overlaysTree = [
-            {label: 'Photos obliques du Nord 2011-2015 (MRNF)', layer: layer_PhotosNord, collapsed: true, children: [{label: '<img src="https://geoegl.msp.gouv.qc.ca/ws/mffpecofor.fcgi?version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=nord_photo_oblique&format=image/png&STYLE=default" />'}]},
+            {label: 'Photos obliques du Nunavik 2011-2015 (MRNF)', layer: layer_PhotosNord, collapsed: true, children: [{label: '<img src="https://geoegl.msp.gouv.qc.ca/ws/mffpecofor.fcgi?version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=nord_photo_oblique&format=image/png&STYLE=default" />'}]},
             {label: 'categories_terres_nunavik', layer: layer_categories_terres_nunavik_16, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieI0.png" /></td><td>Terre de categorie I</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIspeciale1.png" /></td><td>Terre de categorie I-speciale</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIA2.png" /></td><td>Terre de categorie IA</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIB3.png" /></td><td>Terre de categorie IB</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIBN4.png" /></td><td>Terre de categorie IB-N</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIBspeciale5.png" /></td><td>Terre de categorie IB-speciale</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieII6.png" /></td><td>Terre de categorie II</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIIN7.png" /></td><td>Terre de categorie II-N</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_8.png" /></td><td></td></tr></table>'}]},
             {label: '<img src="legend/Traffic_maritime_nord_15.png" /> Traffic_maritime_nord', layer: layer_Traffic_maritime_nord_15},
             {label: '<img src="legend/Rivieres_nordiques_14.png" /> Rivieres_nordiques', layer: layer_Rivieres_nordiques_14},
