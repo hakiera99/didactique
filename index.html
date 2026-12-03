@@ -395,7 +395,7 @@
         map.getPane('pane_Routes_1').style.zIndex = 401;
         map.getPane('pane_Routes_1').style['mix-blend-mode'] = 'normal';
         var layer_Routes_1 = new L.geoJson(json_Routes_1, {
-            attribution: '',
+            attribution: 'Adresse Québec - &copy; Gouvernement du Québec',
             interactive: true,
             dataVar: 'json_Routes_1',
             layerName: 'layer_Routes_1',
@@ -470,7 +470,7 @@
         map.getPane('pane_Traite_moderne_2').style.zIndex = 402;
         map.getPane('pane_Traite_moderne_2').style['mix-blend-mode'] = 'normal';
         var layer_Traite_moderne_2 = new L.geoJson.multiStyle(json_Traite_moderne_2, {
-            attribution: '',
+            attribution: 'Licence : <a href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada" target="_blank">Licence du gouvernement ouvert – Canada</a>',
             interactive: true,
             dataVar: 'json_Traite_moderne_2',
             layerName: 'layer_Traite_moderne_2',
@@ -523,7 +523,7 @@
         map.getPane('pane_Transport_aerien_3').style.zIndex = 403;
         map.getPane('pane_Transport_aerien_3').style['mix-blend-mode'] = 'normal';
         var layer_Transport_aerien_3 = new L.geoJson(json_Transport_aerien_3, {
-            attribution: '',
+            attribution: 'Adresse Québec - &copy; Gouvernement du Québec',
             interactive: true,
             dataVar: 'json_Transport_aerien_3',
             layerName: 'layer_Transport_aerien_3',
@@ -625,6 +625,7 @@
         bounds_group.addLayer(layer_Ecoles_4);
         // Regroupement des écoles proches en grappes numérotées
         var cluster_Ecoles_4 = new L.MarkerClusterGroup({
+            attribution: 'MINISTÈRE DE L\'ÉDUCATION ET MINISTÈRE DE L\'ENSEIGNEMENT SUPÉRIEUR. Localisation des établissements d\'enseignement du réseau scolaire au Québec, [Jeu de données], dans Données Québec, 2017, mis à jour le 02 décembre 2026.',
             showCoverageOnHover: false,
             maxClusterRadius: 50,          // distance (px) sous laquelle les écoles sont regroupées
             disableClusteringAtZoom: 13,   // à partir du zoom 13, toutes les écoles sont séparées
@@ -991,7 +992,7 @@
         map.getPane('pane_Aires_protegees_5').style.zIndex = 405;
         map.getPane('pane_Aires_protegees_5').style['mix-blend-mode'] = 'normal';
         var layer_Aires_protegees_5 = new L.geoJson(json_Aires_protegees_5, {
-            attribution: '',
+            attribution: 'MINISTÈRE DE L’ENVIRONNEMENT, DE LA LUTTE CONTRE LES CHANGEMENTS CLIMATIQUES, DE LA FAUNE ET DES PARCS. Registre des aires protégées et des AMCE au Québec, [Jeu de données], dans Données Québec, 2018, mis à jour le 23 septembre 2026.',
             interactive: true,
             dataVar: 'json_Aires_protegees_5',
             layerName: 'layer_Aires_protegees_5',
@@ -1199,7 +1200,7 @@
         map.getPane('pane_Domaines_bioclimatiques_6').style.zIndex = 406;
         map.getPane('pane_Domaines_bioclimatiques_6').style['mix-blend-mode'] = 'normal';
         var layer_Domaines_bioclimatiques_6 = new L.geoJson(json_Domaines_bioclimatiques_6, {
-            attribution: '',
+            attribution: 'MINISTÈRE DES RESSOURCES NATURELLES ET DES FORÊTS. Classification écologique du territoire québécois, [Jeu de données], dans Données Québec, 2016, mis à jour le 30 novembre 2026.',
             interactive: true,
             dataVar: 'json_Domaines_bioclimatiques_6',
             layerName: 'layer_Domaines_bioclimatiques_6',
@@ -1238,7 +1239,7 @@
         map.getPane('pane_Batiments_villages_7').style.zIndex = 407;
         map.getPane('pane_Batiments_villages_7').style['mix-blend-mode'] = 'normal';
         var layer_Batiments_villages_7 = new L.geoJson(json_Batiments_villages_7, {
-            attribution: '',
+            attribution: 'MINISTÈRE DES RESSOURCES NATURELLES ET DES FORÊTS. Cartes topographiques à l\'échelle de 1/20 000, [Jeu de données], dans Données Québec, 2018, mis à jour le 30 novembre 2026.',
             interactive: true,
             dataVar: 'json_Batiments_villages_7',
             layerName: 'layer_Batiments_villages_7',
@@ -1290,7 +1291,7 @@
         map.getPane('pane_Communautes_popul2025_8').style.zIndex = 408;
         map.getPane('pane_Communautes_popul2025_8').style['mix-blend-mode'] = 'normal';
         var layer_Communautes_popul2025_8 = new L.geoJson(json_Communautes_popul2025_8, {
-            attribution: '',
+            attribution: 'Services aux Autochtones Canada, Statistiques du Registre des Indiens, Premières Nations du Québec, 31 décembre 2025. Licence : <a href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada" target="_blank">Licence du gouvernement ouvert – Canada</a>',
             interactive: true,
             dataVar: 'json_Communautes_popul2025_8',
             layerName: 'layer_Communautes_popul2025_8',
@@ -1326,7 +1327,7 @@
         map.getPane('pane_Chemins_forestiers_9').style.zIndex = 409;
         map.getPane('pane_Chemins_forestiers_9').style['mix-blend-mode'] = 'normal';
         var layer_Chemins_forestiers_9 = new L.geoJson(json_Chemins_forestiers_9, {
-            attribution: '',
+            attribution: 'MINISTÈRE DES RESSOURCES NATURELLES ET DES FORÊTS. Végétation du Nord québécois, [Jeu de données], dans Données Québec, 2017, mis à jour le 30 novembre 2026.',
             interactive: true,
             dataVar: 'json_Chemins_forestiers_9',
             layerName: 'layer_Chemins_forestiers_9',
@@ -1488,7 +1489,7 @@
         map.getPane('pane_Toponymes_innus_10').style.zIndex = 410;
         map.getPane('pane_Toponymes_innus_10').style['mix-blend-mode'] = 'normal';
         var layer_Toponymes_innus_10 = new L.geoJson(json_Toponymes_innus_10, {
-            attribution: '',
+            attribution: 'Licence : <a href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada" target="_blank">Licence du gouvernement ouvert – Canada</a>',
             interactive: true,
             dataVar: 'json_Toponymes_innus_10',
             layerName: 'layer_Toponymes_innus_10',
@@ -1536,7 +1537,7 @@
         map.getPane('pane_Equipements_villages_11').style.zIndex = 411;
         map.getPane('pane_Equipements_villages_11').style['mix-blend-mode'] = 'normal';
         var layer_Equipements_villages_11 = new L.geoJson(json_Equipements_villages_11, {
-            attribution: '',
+            attribution: 'MINISTÈRE DES RESSOURCES NATURELLES ET DES FORÊTS. Cartes topographiques à l\'échelle de 1/20 000, [Jeu de données], dans Données Québec, 2018, mis à jour le 30 novembre 2026.',
             interactive: true,
             dataVar: 'json_Equipements_villages_11',
             layerName: 'layer_Equipements_villages_11',
@@ -1568,7 +1569,7 @@
         map.getPane('pane_Territoires_nordiques_12').style.zIndex = 412;
         map.getPane('pane_Territoires_nordiques_12').style['mix-blend-mode'] = 'normal';
         var layer_Territoires_nordiques_12 = new L.geoJson(json_Territoires_nordiques_12, {
-            attribution: '',
+            attribution: 'MINISTÈRE DES RESSOURCES NATURELLES ET DES FORÊTS. Cartes topographiques à l\'échelle de 1/20 000, [Jeu de données], dans Données Québec, 2018, mis à jour le 30 novembre 2026.',
             interactive: true,
             dataVar: 'json_Territoires_nordiques_12',
             layerName: 'layer_Territoires_nordiques_12',
@@ -1611,7 +1612,7 @@
         map.getPane('pane_Villages_nordiques_13').style.zIndex = 413;
         map.getPane('pane_Villages_nordiques_13').style['mix-blend-mode'] = 'normal';
         var layer_Villages_nordiques_13 = new L.geoJson(json_Villages_nordiques_13, {
-            attribution: '',
+            attribution: 'MINISTÈRE DES RESSOURCES NATURELLES ET DES FORÊTS. Cartes topographiques à l\'échelle de 1/20 000, [Jeu de données], dans Données Québec, 2018, mis à jour le 30 novembre 2026.',
             interactive: true,
             dataVar: 'json_Villages_nordiques_13',
             layerName: 'layer_Villages_nordiques_13',
@@ -1641,7 +1642,7 @@
         map.getPane('pane_Rivieres_nordiques_14').style.zIndex = 414;
         map.getPane('pane_Rivieres_nordiques_14').style['mix-blend-mode'] = 'normal';
         var layer_Rivieres_nordiques_14 = new L.geoJson(json_Rivieres_nordiques_14, {
-            attribution: '',
+            attribution: 'MINISTÈRE DES RESSOURCES NATURELLES ET DES FORÊTS. Cartes topographiques à l\'échelle de 1/20 000, [Jeu de données], dans Données Québec, 2018, mis à jour le 30 novembre 2026.',
             interactive: true,
             dataVar: 'json_Rivieres_nordiques_14',
             layerName: 'layer_Rivieres_nordiques_14',
@@ -1671,7 +1672,7 @@
         map.getPane('pane_Traffic_maritime_nord_15').style.zIndex = 415;
         map.getPane('pane_Traffic_maritime_nord_15').style['mix-blend-mode'] = 'normal';
         var layer_Traffic_maritime_nord_15 = new L.geoJson(json_Traffic_maritime_nord_15, {
-            attribution: '',
+            attribution: 'Licence : <a href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada" target="_blank">Licence du gouvernement ouvert – Canada</a>',
             interactive: true,
             dataVar: 'json_Traffic_maritime_nord_15',
             layerName: 'layer_Traffic_maritime_nord_15',
