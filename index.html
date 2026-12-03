@@ -54,6 +54,14 @@
             display: flex; align-items: center; justify-content: center;
             box-sizing: border-box;
         }
+        /* Curseur : main sur la carte et sur les éléments sans popup,
+           flèche sur les éléments qui ont une popup (pour les repérer facilement) */
+        .leaflet-container .leaflet-interactive { cursor: grab; }
+        .leaflet-container .leaflet-interactive.avec-popup,
+        .leaflet-container.sur-photo { cursor: default; }
+        .leaflet-container.leaflet-dragging .leaflet-interactive { cursor: grabbing; }
+        /* les grappes d'écoles restent cliquables (zoom) : flèche aussi */
+        .leaflet-container .grappe-ecoles { cursor: default; }
         </style>
         <title></title>
     </head>
@@ -99,6 +107,14 @@
             history.replaceState(null, '', location.pathname + location.search);
         }
         var hash = new L.Hash(map);
+        // Marquer les éléments qui ont une popup (classe « avec-popup ») : le curseur y devient une flèche
+        map.on('layeradd', function (e) {
+            var l = e.layer;
+            if (l.getPopup && l.getPopup() && l.getElement) {
+                var el = l.getElement();
+                if (el) { L.DomUtil.addClass(el, 'avec-popup'); }
+            }
+        });
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
         // remove popup's row if "visible-with-data"
@@ -264,18 +280,38 @@
         // Clic sur la carte quand la couche est affichée : photo la plus proche (à moins de 10 px).
         // Le serveur du MRNF interdit l'affichage de ses fiches dans un cadre ; on utilise donc
         // la liste des photos (data/Photos_Nord.js, extraite de son service WFS) et on affiche l'image directement.
-        map.on('click', function (e) {
-            if (!map.hasLayer(layer_PhotosNord) || typeof photos_nord === 'undefined') { return; }
-            var clic = map.latLngToContainerPoint(e.latlng);
+        // Photo la plus proche d'une position (à moins de 10 pixels), ou null
+        function photoProche(latlng) {
+            if (!map.hasLayer(layer_PhotosNord) || typeof photos_nord === 'undefined') { return null; }
+            var clic = map.latLngToContainerPoint(latlng);
             var meilleure = null, dMin = 10 * 10;   // tolérance de 10 pixels
             var vue = map.getBounds().pad(0.05);
+            var s = vue.getSouth(), n = vue.getNorth(), o = vue.getWest(), e = vue.getEast();
             for (var i = 0; i < photos_nord.length; i++) {
                 var ph = photos_nord[i];
-                if (ph[1] < vue.getSouth() || ph[1] > vue.getNorth() || ph[0] < vue.getWest() || ph[0] > vue.getEast()) { continue; }
+                if (ph[1] < s || ph[1] > n || ph[0] < o || ph[0] > e) { continue; }
                 var p = map.latLngToContainerPoint([ph[1], ph[0]]);
                 var d = (p.x - clic.x) * (p.x - clic.x) + (p.y - clic.y) * (p.y - clic.y);
                 if (d < dMin) { dMin = d; meilleure = ph; }
             }
+            return meilleure;
+        }
+        // Flèche quand la souris survole un point de photo (au plus une vérification par image affichée)
+        var survolPrevu = false, dernierSurvol = null;
+        map.on('mousemove', function (e) {
+            dernierSurvol = e.latlng;
+            if (survolPrevu) { return; }
+            survolPrevu = true;
+            L.Util.requestAnimFrame(function () {
+                survolPrevu = false;
+                var c = map.getContainer();
+                if (photoProche(dernierSurvol)) { L.DomUtil.addClass(c, 'sur-photo'); }
+                else { L.DomUtil.removeClass(c, 'sur-photo'); }
+            });
+        });
+        map.on('mouseout', function () { L.DomUtil.removeClass(map.getContainer(), 'sur-photo'); });
+        map.on('click', function (e) {
+            var meilleure = photoProche(e.latlng);
             if (!meilleure) { return; }
             var url = photos_nord_prefixe + meilleure[2];
             var dt = String(meilleure[3] || '');
