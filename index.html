@@ -494,6 +494,9 @@
         });
         function pop_Routes_1(feature, layer) {
             var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Nom</th><td>' + (feature.properties['g_nomrte'] !== null ? autolinker.link(String(feature.properties['g_nomrte']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
@@ -778,6 +781,9 @@
         map.addLayer(cluster_Ecoles_4);   // masquée à l'ouverture
         function pop_Aires_protegees_5(feature, layer) {
             var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Désignation</th><td>' + (feature.properties['g_desig_gr'] !== null ? autolinker.link(String(feature.properties['g_desig_gr']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
                     <tr>\
                         <th scope="row">Nom</th><td>' + (feature.properties['g_nom'] !== null ? autolinker.link(String(feature.properties['g_nom']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
@@ -1139,6 +1145,9 @@
         // map.addLayer(layer_Aires_protegees_5);
         function pop_Domaines_bioclimatiques_6(feature, layer) {
             var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Domaine bioclimatique</th><td>' + (feature.properties['g_nom'] !== null ? autolinker.link(String(feature.properties['g_nom']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
