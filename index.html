@@ -193,6 +193,40 @@
         layer_OSMStandard_0;
         map.addLayer(layer_OSMStandard_0);
 
+        // Orthoimagerie récente des 14 villages nordiques (service WMTS « Imagerie_GQ » du gouvernement du Québec).
+        // Les fichiers d'origine (portail imagerie-telechargement) pèsent 13 à 39 Go par village : on affiche
+        // plutôt les tuiles du service, limitées à l'emprise de l'orthomosaïque de chaque village.
+        var villages_orthos = [
+            {nom: "Akulivik", annee: 2024, bornes: [[60.7550, -78.3360], [60.9068, -77.9604]]},
+            {nom: "Aupaluk", annee: 2024, bornes: [[59.1997, -69.8158], [59.3938, -69.4239]]},
+            {nom: "Inukjuak", annee: 2024, bornes: [[58.3886, -78.2429], [58.5613, -77.9066]]},
+            {nom: "Ivujivik", annee: 2024, bornes: [[62.3276, -78.1054], [62.4934, -77.7328]]},
+            {nom: "Kangiqsualujjuaq", annee: 2021, bornes: [[58.6208, -66.0135], [58.7282, -65.8196]]},
+            {nom: "Kangiqsujuaq", annee: 2024, bornes: [[61.4986, -72.1202], [61.6782, -71.7390]]},
+            {nom: "Kangirsuk", annee: 2024, bornes: [[59.9299, -70.1788], [60.1248, -69.8200]]},
+            {nom: "Kuujjuaq", annee: 2021, bornes: [[58.1023, -68.5000], [58.2105, -68.3111]]},
+            {nom: "Kuujjuarapik", annee: 2024, bornes: [[55.1831, -77.8466], [55.3896, -77.5985]]},
+            {nom: "Puvirnituq", annee: 2024, bornes: [[59.9507, -77.4664], [60.1534, -77.2087]]},
+            {nom: "Quaqtaq", annee: 2024, bornes: [[60.9259, -69.7341], [61.1406, -69.4619]]},
+            {nom: "Salluit", annee: 2024, bornes: [[62.0821, -75.8164], [62.2766, -75.4753]]},
+            {nom: "Tasiujaq", annee: 2024, bornes: [[58.5763, -70.1284], [58.7921, -69.7695]]},
+            {nom: "Umiujaq", annee: 2024, bornes: [[56.4386, -76.5687], [56.6337, -76.3560]]}
+        ];
+        map.createPane('pane_Orthos');
+        map.getPane('pane_Orthos').style.zIndex = 400;   // juste au-dessus du fond OSM, sous les autres couches
+        var layer_OrthosVillages = L.layerGroup(villages_orthos.map(function (v) {
+            return L.tileLayer('https://servicesmatriciels.mern.gouv.qc.ca/erdas-iws/ogc/wmts/Imagerie_Continue/Imagerie_GQ/default/GoogleMapsCompatibleExt2:epsg:3857/{z}/{y}/{x}.jpg', {
+                pane: 'pane_Orthos',
+                bounds: v.bornes,          // tuiles demandées seulement sur l'emprise du village
+                minZoom: 9,                // inutile de charger l'imagerie sur la vue du Québec entier
+                maxZoom: 28,
+                maxNativeZoom: 20,
+                attribution: 'Orthoimagerie &copy; Gouvernement du Québec (CC BY 4.0)'
+            });
+        }));
+        // Masquée à l'ouverture (activable dans la légende)
+        function zoomVillage(i) { map.fitBounds(villages_orthos[i].bornes); return false; }
+
         // Couche WMS du MRNF : banque de photos obliques du Nord québécois
         var wms_url_MRNF = 'https://geoegl.msp.gouv.qc.ca/ws/mffpecofor.fcgi';
         map.createPane('pane_PhotosNord');
@@ -1740,6 +1774,10 @@
         bounds_group.addLayer(layer_categories_terres_nunavik_16);
         // map.addLayer(layer_categories_terres_nunavik_16);
         var overlaysTree = [
+            {label: 'Orthophotos des 14 villages (2021-2024)', layer: layer_OrthosVillages, collapsed: true,
+                children: villages_orthos.map(function (v, i) {
+                    return {label: '<a href="#" onclick="return zoomVillage(' + i + ');">' + v.nom + '</a> (' + v.annee + ')'};
+                })},
             {label: 'Photos obliques du Nunavik 2011-2015 (MRNF)', layer: layer_PhotosNord, collapsed: true, children: [{label: '<img src="https://geoegl.msp.gouv.qc.ca/ws/mffpecofor.fcgi?version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=nord_photo_oblique&format=image/png&STYLE=default" />'}]},
             {label: 'categories_terres_nunavik', layer: layer_categories_terres_nunavik_16, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieI0.png" /></td><td>Terre de categorie I</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIspeciale1.png" /></td><td>Terre de categorie I-speciale</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIA2.png" /></td><td>Terre de categorie IA</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIB3.png" /></td><td>Terre de categorie IB</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIBN4.png" /></td><td>Terre de categorie IB-N</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIBspeciale5.png" /></td><td>Terre de categorie IB-speciale</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieII6.png" /></td><td>Terre de categorie II</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIIN7.png" /></td><td>Terre de categorie II-N</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_8.png" /></td><td></td></tr></table>'}]},
             {label: '<img src="legend/Traffic_maritime_nord_15.png" /> Traffic_maritime_nord', layer: layer_Traffic_maritime_nord_15},
