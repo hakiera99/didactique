@@ -270,8 +270,12 @@
                 minZoom: 9,
                 maxZoom: 28,
                 maxNativeZoom: v.zmax,      // au-delà, les tuiles sont agrandies
-                attribution: 'Imagerie historique ' + v.nom + ' ' + v.annee + ' &copy; ' + v.proprietaire +
-                             ', diffusée par <a href="https://takuvuq.geoselec.com/" target="_blank">Takuvuq</a>'
+                // Mentions exigées par Takuvuq selon le propriétaire (texte identique pour toutes les images d'un même
+                // propriétaire, donc affiché une seule fois dans le bas de la carte)
+                attribution: (v.proprietaire === 'Gouvernement du Canada'
+                    ? 'Imagerie historique : Photo(s) de la Photothèque nationale de l’air. Reproduite(s) avec la permission du Département des ressources naturelles Canada, 2023'
+                    : 'Imagerie historique &copy; Gouvernement du Québec') +
+                    ', diffusée par <a href="https://takuvuq.geoselec.com/" target="_blank">Takuvuq</a> (Geoselec)'
             });
         }));
         // Masquée à l'ouverture (activable dans la légende)
@@ -1833,7 +1837,7 @@
         map.getPane('pane_categories_terres_nunavik_16').style.zIndex = 416;
         map.getPane('pane_categories_terres_nunavik_16').style['mix-blend-mode'] = 'normal';
         var layer_categories_terres_nunavik_16 = new L.geoJson(json_categories_terres_nunavik_16, {
-            attribution: '',
+            attribution: 'Terres de catégorie &copy; Gouvernement du Québec (ministère de l’Énergie et des Ressources naturelles), diffusées par le Gouvernement de la Nation crie (<a href="https://www.arcgis.com/home/item.html?id=1c873dcc3f544244b6c561d5304e8ac2" target="_blank">Category Lands</a>)',
             interactive: true,
             dataVar: 'json_categories_terres_nunavik_16',
             layerName: 'layer_categories_terres_nunavik_16',
@@ -1846,7 +1850,8 @@
         var overlaysTree = [
             {label: 'Imagerie historique des 14 villages (1948-1967)', layer: layer_HistoriquesVillages, collapsed: true,
                 children: villages_historiques.map(function (v, i) {
-                    return {label: '<a href="#" onclick="return zoomVillageHistorique(' + i + ');">' + v.nom + '</a> (' + v.annee + ')'};
+                    return {label: '<a href="#" onclick="return zoomVillageHistorique(' + i + ');">' + v.nom + '</a> (' + v.annee + ', ' +
+                        (v.proprietaire === 'Gouvernement du Canada' ? 'Photothèque nationale de l’air, RNCan' : 'Gouvernement du Québec') + ')'};
                 })},
             {label: 'Orthophotos des 14 villages (2021-2024)', layer: layer_OrthosVillages, collapsed: true,
                 children: villages_orthos.map(function (v, i) {
