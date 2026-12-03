@@ -756,8 +756,13 @@
         var cluster_Ecoles_4 = new L.MarkerClusterGroup({
             attribution: 'MINISTÈRE DE L\'ÉDUCATION ET MINISTÈRE DE L\'ENSEIGNEMENT SUPÉRIEUR. Localisation des établissements d\'enseignement du réseau scolaire au Québec, [Jeu de données], dans Données Québec, 2017, mis à jour le 02 décembre 2026.',
             showCoverageOnHover: false,
-            maxClusterRadius: 50,          // distance (px) sous laquelle les écoles sont regroupées
-            disableClusteringAtZoom: 13,   // à partir du zoom 13, toutes les écoles sont séparées
+            // Distance (px) sous laquelle les écoles sont regroupées. À partir du zoom 13, seules les écoles
+            // situées au même point restent groupées (plusieurs écoles partagent les mêmes coordonnées dans
+            // les données, ex. les 4 de Fermont) : un clic sur la pastille les étale en éventail.
+            maxClusterRadius: function (zoom) { return zoom >= 13 ? 1 : 50; },
+            spiderfyOnMaxZoom: true,
+            // traits de l'éventail non cliquables : sinon ils passent au-dessus des icônes et bloquent leur popup
+            spiderLegPolylineOptions: {weight: 1.5, color: '#222', opacity: 0.5, interactive: false},
             iconCreateFunction: function (grappe) {
                 var n = grappe.getChildCount();
                 var taille = n < 10 ? 22 : (n < 100 ? 28 : 34);
