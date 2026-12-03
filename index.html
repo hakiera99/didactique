@@ -1151,7 +1151,7 @@
         function pop_Domaines_bioclimatiques_6(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">Domaine bioclimatique</th><td>' + (feature.properties['g_nom'] !== null ? autolinker.link(String(feature.properties['g_nom']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td>' + (feature.properties['g_nom'] !== null ? autolinker.link(String(feature.properties['g_nom']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
