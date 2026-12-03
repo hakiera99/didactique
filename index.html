@@ -115,8 +115,36 @@
         }
         .leaflet-layerstree-children .leaflet-layerstree-header-name > table td { padding: 0 4px 0 0; vertical-align: middle; }
         .leaflet-layerstree-children .leaflet-layerstree-header-name > table img { display: block; }
-        .leaflet-layerstree-children a { color: #1f6f94; text-decoration: none; }
+        .leaflet-layerstree-children a { color: #1f6f94 !important; text-decoration: none; }
         .leaflet-layerstree-children a:hover { text-decoration: underline; }
+        /* ---- Popups ---- */
+        .leaflet-popup-content-wrapper {
+            padding: 0; overflow: hidden; border-radius: 10px; box-shadow: 0 3px 16px rgba(0,0,0,0.28);
+        }
+        .leaflet-popup-content {
+            margin: 0; min-width: 200px;
+            font: 13px/1.45 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #2d3a43;
+        }
+        .popup-titre {
+            background: #2b7a9e; color: #fff; font-size: 14px; font-weight: 600;
+            padding: 9px 34px 9px 12px; letter-spacing: 0.01em;
+        }
+        .leaflet-popup-content table { border-collapse: collapse; margin: 6px 12px 10px; }
+        .leaflet-popup-content th {
+            min-width: 0; padding: 5px 14px 5px 0; font-size: 12px; font-weight: 600;
+            color: #5f6f79; text-align: left; vertical-align: top; border-bottom: 1px solid #e5ecf0;
+        }
+        .leaflet-popup-content td {
+            min-width: 0; padding: 5px 0; vertical-align: top; border-bottom: 1px solid #e5ecf0;
+        }
+        .leaflet-popup-content tr:last-child th, .leaflet-popup-content tr:last-child td { border-bottom: none; }
+        .leaflet-popup-content a { color: #1f6f94 !important; }   /* !important : qgis2web.css force tous les liens en gris */
+        .popup-note { display: block; padding: 0 12px 10px; color: #6b7a83; line-height: 1.35; }
+        /* Bouton de fermeture, blanc sur le bandeau de titre */
+        .leaflet-container a.leaflet-popup-close-button {
+            color: #fff !important; top: 5px; right: 5px; width: 24px; height: 24px; font: 20px/24px Tahoma, Verdana, sans-serif;
+        }
+        .leaflet-container a.leaflet-popup-close-button:hover { color: #d6ecf5 !important; }
         /* Échelle */
         .leaflet-control-scale-line {
             border-color: #2d3a43; color: #2d3a43; background: rgba(255,255,255,0.85);
@@ -448,14 +476,15 @@
             L.popup({ maxWidth: 340 })
                 .setLatLng([meilleure[1], meilleure[0]])
                 .setContent(
+                    '<div class="popup-titre">Photo oblique</div>' +
                     '<div style="width:320px">' +
                     '<a href="' + url + '" target="_blank" rel="noopener">' +
                     '<img src="' + url + '" alt="Chargement de la photo…" style="width:320px; min-height:60px; display:block; background:#eee;"></a>' +
-                    '<table style="margin-top:4px">' +
+                    '<table>' +
                     '<tr><th scope="row">Date</th><td>' + date + '</td></tr>' +
                     '<tr><th scope="row">Position</th><td>' + meilleure[1].toFixed(4) + ' N, ' + (-meilleure[0]).toFixed(4) + ' O</td></tr>' +
                     '</table>' +
-                    '<small>Photo pleine résolution (environ 8 Mo) : cliquez sur l\'image. Source : MRNF, Gouvernement du Québec.</small>' +
+                    '<small class="popup-note">Photo pleine résolution (environ 8 Mo) : cliquez sur l\'image. Source : MRNF, Gouvernement du Québec.</small>' +
                     '</div>')
                 .openOn(map);
         });
@@ -730,6 +759,15 @@
                     html: '<div>' + n + '</div>',
                     iconSize: [taille, taille]
                 });
+            }
+        });
+        // Chaque école est un petit groupe (géométrie MultiPoint) qui n'est jamais affiché lui-même :
+        // la popup du groupe est donc copiée sur chacune de ses icônes, sinon elle ne s'ouvre pas dans la grappe
+        layer_Ecoles_4.eachLayer(function (groupe) {
+            if (groupe.getPopup && groupe.getPopup() && groupe.eachLayer) {
+                var contenu = groupe.getPopup().getContent();
+                groupe.eachLayer(function (icone) { icone.bindPopup(contenu, { maxHeight: 400 }); });
+                groupe.unbindPopup();
             }
         });
         cluster_Ecoles_4.addLayers(layer_Ecoles_4.getLayers());
@@ -1968,6 +2006,38 @@
         })();
         // Échelle dynamique (km), en bas à gauche
         L.control.scale({position: 'bottomleft', metric: true, imperial: false, maxWidth: 150}).addTo(map);
+        // Popups : bandeau de titre avec le nom de la couche (tel qu'affiché dans la légende)
+        var nomsCouches = new Map();
+        (function parcourir(noeuds) {
+            noeuds.forEach(function (n) {
+                if (n.layer) { nomsCouches.set(n.layer, n.label.replace(/<[^>]*>/g, '').trim()); }
+                if (n.children) { parcourir(n.children); }
+            });
+        })(overlaysTree);
+        nomsCouches.set(layer_Ecoles_4, nomsCouches.get(cluster_Ecoles_4));   // les écoles sont affichées via la grappe
+        function nomCouche(couche) {
+            if (!couche) { return null; }
+            if (nomsCouches.has(couche)) { return nomsCouches.get(couche); }
+            for (var id in couche._eventParents) {
+                var nom = nomCouche(couche._eventParents[id]);
+                if (nom) { return nom; }
+            }
+            return null;
+        }
+        map.on('popupopen', function (e) {
+            var contenu = e.popup.getContent();
+            if (typeof contenu !== 'string' || contenu.indexOf('popup-titre') !== -1) { return; }
+            var nom = nomCouche(e.popup._source);
+            if (!nom) { return; }
+            // Retirer les lignes dont la valeur est vide
+            var tmp = document.createElement('div');
+            tmp.innerHTML = contenu;
+            tmp.querySelectorAll('tr').forEach(function (tr) {
+                var td = tr.querySelector('td');
+                if (td && !td.textContent.trim() && !td.querySelector('img, a, video')) { tr.parentNode.removeChild(tr); }
+            });
+            e.popup.setContent('<div class="popup-titre">' + nom + '</div>' + tmp.innerHTML);
+        });
 		document.addEventListener("DOMContentLoaded", function() {
             // set new Layers List height which considers toggle icon
             function newLayersListHeight() {
