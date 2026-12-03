@@ -79,6 +79,49 @@
         /* Légendes dépliantes : le tableau des catégories suit directement le nom de la couche
            (sans la ligne vide qu'ajoutait l'affichage en bloc du tableau) */
         .leaflet-layerstree-children .leaflet-layerstree-header-name > table { display: inline-table; vertical-align: top; }
+
+        /* ---- Légende : présentation ---- */
+        .leaflet-control-layers.leaflet-control-layers-expanded {
+            border: none; border-radius: 10px; background: #fff;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.25); padding: 0 12px 10px 12px;
+        }
+        .leaflet-control-layers .leaflet-control-layers-list {
+            font: 13px/1.65 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #2d3a43;
+        }
+        /* Titre, qui reste visible quand on fait défiler la liste */
+        .titre-legende {
+            position: sticky; top: 0; z-index: 2; background: #fff;
+            font-size: 15px; font-weight: 600; line-height: 1.3; color: #1d3c4f;
+            padding: 10px 26px 7px 0; margin-bottom: 2px; border-bottom: 2px solid #2b7a9e;
+        }
+        .leaflet-control-layers:not(.leaflet-control-layers-expanded) .titre-legende { display: none; }
+        /* Titres de groupes (thèmes) */
+        .groupe-legende {
+            display: inline-block; margin-top: 9px; font-size: 11px; font-weight: 700;
+            letter-spacing: 0.06em; text-transform: uppercase; color: #2b7a9e;
+        }
+        /* Icônes des couches, alignées dans une colonne */
+        .icone-legende {
+            display: inline-block; width: 18px; margin-right: 6px; text-align: center; vertical-align: middle;
+        }
+        .icone-legende img { display: block; margin: 0 auto; }
+        .leaflet-layerstree-header label { padding: 1px 4px 1px 0; border-radius: 4px; }
+        .leaflet-layerstree-header label:hover { background: #eef5f8; }
+        .leaflet-control-layers-selector { accent-color: #2b7a9e; cursor: pointer; }
+        .leaflet-layerstree-header-pointer { color: #7d8a93; }
+        /* Catégories des légendes dépliantes : texte un peu plus petit et gris */
+        .leaflet-layerstree-children .leaflet-layerstree-header-name > table {
+            font-size: 12px; line-height: 1.4; color: #4f5b63; border-spacing: 0 2px; margin: 1px 0 4px;
+        }
+        .leaflet-layerstree-children .leaflet-layerstree-header-name > table td { padding: 0 4px 0 0; vertical-align: middle; }
+        .leaflet-layerstree-children .leaflet-layerstree-header-name > table img { display: block; }
+        .leaflet-layerstree-children a { color: #1f6f94; text-decoration: none; }
+        .leaflet-layerstree-children a:hover { text-decoration: underline; }
+        /* Échelle */
+        .leaflet-control-scale-line {
+            border-color: #2d3a43; color: #2d3a43; background: rgba(255,255,255,0.85);
+            font: 11px "Segoe UI", Roboto, Arial, sans-serif;
+        }
         </style>
         <title></title>
     </head>
@@ -109,7 +152,6 @@
         <script src="data/Chemins_forestiers_9.js"></script>
         <script src="data/Toponymes_innus_10.js"></script>
         <script src="data/Equipements_villages_11.js"></script>
-        <script src="data/Territoires_nordiques_12.js"></script>
         <script src="data/Villages_nordiques_13.js"></script>
         <script src="data/Rivieres_nordiques_14.js"></script>
         <script src="data/Traffic_maritime_nord_15.js"></script>
@@ -1598,38 +1640,6 @@
         });
         bounds_group.addLayer(layer_Equipements_villages_11);
         // map.addLayer(layer_Equipements_villages_11);
-        function pop_Territoires_nordiques_12(feature, layer) {
-        }
-
-        function style_Territoires_nordiques_12_0() {
-            return {
-                pane: 'pane_Territoires_nordiques_12',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 0.3,
-                fillColor: 'rgba(114,155,111,1.0)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_Territoires_nordiques_12');
-        map.getPane('pane_Territoires_nordiques_12').style.zIndex = 412;
-        map.getPane('pane_Territoires_nordiques_12').style['mix-blend-mode'] = 'normal';
-        var layer_Territoires_nordiques_12 = new L.geoJson(json_Territoires_nordiques_12, {
-            attribution: 'MINISTÈRE DES RESSOURCES NATURELLES ET DES FORÊTS. Cartes topographiques à l\'échelle de 1/20 000, [Jeu de données], dans Données Québec, 2018, mis à jour le 30 novembre 2026.',
-            interactive: true,
-            dataVar: 'json_Territoires_nordiques_12',
-            layerName: 'layer_Territoires_nordiques_12',
-            pane: 'pane_Territoires_nordiques_12',
-            onEachFeature: pop_Territoires_nordiques_12,
-            style: style_Territoires_nordiques_12_0,
-        });
-        bounds_group.addLayer(layer_Territoires_nordiques_12);
-        // map.addLayer(layer_Territoires_nordiques_12);
         function pop_Villages_nordiques_13(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -1900,33 +1910,45 @@
         bounds_group.addLayer(layer_categories_terres_nunavik_16);
         // map.addLayer(layer_categories_terres_nunavik_16);
         var overlaysTree = [
-            {label: 'Imagerie historique des 14 villages (1948-1967)', layer: layer_HistoriquesVillages, collapsed: true,
-                children: villages_historiques.map(function (v, i) {
-                    return {label: '<a href="#" onclick="return zoomVillageHistorique(' + i + ');">' + v.nom + '</a> (' + v.annee + ', ' +
-                        (v.proprietaire === 'Gouvernement du Canada' ? 'Photothèque nationale de l’air, RNCan' : 'Gouvernement du Québec') + ')'};
-                })},
-            {label: 'Orthophotos des 14 villages (2021-2024)', layer: layer_OrthosVillages, collapsed: true,
-                children: villages_orthos.map(function (v, i) {
-                    return {label: '<a href="#" onclick="return zoomVillage(' + i + ');">' + v.nom + '</a> (' + v.annee + ')'};
-                })},
-            {label: 'Photos obliques du Nunavik 2011-2015 (MRNF)', layer: layer_PhotosNord, collapsed: true, children: [{label: '<img src="https://geoegl.msp.gouv.qc.ca/ws/mffpecofor.fcgi?version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=nord_photo_oblique&format=image/png&STYLE=default" />'}]},
-            {label: 'categories_terres_nunavik', layer: layer_categories_terres_nunavik_16, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieI0.png" /></td><td>Terre de categorie I</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIspeciale1.png" /></td><td>Terre de categorie I-speciale</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIA2.png" /></td><td>Terre de categorie IA</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIB3.png" /></td><td>Terre de categorie IB</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIBN4.png" /></td><td>Terre de categorie IB-N</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIBspeciale5.png" /></td><td>Terre de categorie IB-speciale</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieII6.png" /></td><td>Terre de categorie II</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIIN7.png" /></td><td>Terre de categorie II-N</td></tr></table>'}]},
-            {label: '<img src="legend/Traffic_maritime_nord_15.png" /> Traffic_maritime_nord', layer: layer_Traffic_maritime_nord_15},
-            {label: '<img src="legend/Rivieres_nordiques_14.png" /> Rivieres_nordiques', layer: layer_Rivieres_nordiques_14},
-            {label: '<img src="legend/Villages_nordiques_13.png" /> Villages_nordiques', layer: layer_Villages_nordiques_13},
-            {label: '<img src="legend/Territoires_nordiques_12.png" /> Territoires_nordiques', layer: layer_Territoires_nordiques_12},
-            {label: '<img src="legend/Equipements_villages_11.png" /> Equipements_villages', layer: layer_Equipements_villages_11},
-            {label: 'Toponymes_innus', layer: layer_Toponymes_innus_10, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Entitéanthropique0.png" /></td><td>Entité anthropique</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Entitéassociéeàlavégétation1.png" /></td><td>Entité associée à la végétation</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Entitéhydrique2.png" /></td><td>Entité hydrique</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Entitésouterraine3.png" /></td><td>Entité souterraine</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Entitéterrestre4.png" /></td><td>Entité terrestre</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Lieuhabité5.png" /></td><td>Lieu habité</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Régionadministrative6.png" /></td><td>Région administrative</td></tr></table>'}]},
-            {label: '<img src="legend/Chemins_forestiers_9.png" /> Chemins_forestiers', layer: layer_Chemins_forestiers_9},
-            {label: '<img src="legend/Communautes_popul2025_8.png" /> Communautes_popul2025', layer: layer_Communautes_popul2025_8},
-            {label: '<img src="legend/Batiments_villages_7.png" /> Batiments_villages', layer: layer_Batiments_villages_7},
-            {label: 'Domaines_bioclimatiques', layer: layer_Domaines_bioclimatiques_6, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Érablièreàbouleaujaune0.png" /></td><td>Érablière à bouleau jaune</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Érablièreàcaryercordiforme1.png" /></td><td>Érablière à caryer cordiforme</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Érablièreàtilleul2.png" /></td><td>Érablière à tilleul</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_GolfeduSaintLaurent3.png" /></td><td>Golfe du Saint-Laurent</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Pessièreàlichens4.png" /></td><td>Pessière à lichens</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Pessièreàmousses5.png" /></td><td>Pessière à mousses</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Sapinièreàbouleaublanc6.png" /></td><td>Sapinière à bouleau blanc</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Sapinièreàbouleaujaune7.png" /></td><td>Sapinière à bouleau jaune</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Toundraarctiquearbustive8.png" /></td><td>Toundra arctique arbustive</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Toundraarctiqueherbacée9.png" /></td><td>Toundra arctique herbacée</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Toundraforestière10.png" /></td><td>Toundra forestière</td></tr></table>'}]},
-            {label: 'Aires_protegees', layer: layer_Aires_protegees_5, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Autresmesuresdeconservationefficaces0.png" /></td><td>Autres mesures de conservation efficaces</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Écosystèmeforestierexceptionnel1.png" /></td><td>Écosystème forestier exceptionnel</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Habitatduneespècefloristiquemenacéeouvulnérable2.png" /></td><td>Habitat d\'une espèce floristique menacée ou vulnérable</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Habitatfaunique3.png" /></td><td>Habitat faunique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Milieunatureldeconservationvolontaire4.png" /></td><td>Milieu naturel de conservation volontaire</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcdelaCommissiondelacapitalenationaleCanada5.png" /></td><td>Parc de la Commission de la capitale nationale (Canada)</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcmarinduSaguenaySaintLaurent6.png" /></td><td>Parc marin du Saguenay - Saint-Laurent</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcnationalduQuébec7.png" /></td><td>Parc national du Québec</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcnationaletréservedeparcnationalduCanada8.png" /></td><td>Parc national et réserve de parc national du Canada</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Paysagehumanisé9.png" /></td><td>Paysage humanisé</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Refugebiologique10.png" /></td><td>Refuge biologique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Refugedoiseauxmigrateurs11.png" /></td><td>Refuge d\'oiseaux migrateurs</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Refugefaunique12.png" /></td><td>Refuge faunique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réserveaquatique13.png" /></td><td>Réserve aquatique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservedebiodiversité14.png" /></td><td>Réserve de biodiversité</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservedeterritoireauxfinsdaireprotégée15.png" /></td><td>Réserve de territoire aux fins d\'aire protégée</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réserveécologique16.png" /></td><td>Réserve écologique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservemarine17.png" /></td><td>Réserve marine</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservenationaledefaune18.png" /></td><td>Réserve nationale de faune</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservenaturellereconnue19.png" /></td><td>Réserve naturelle reconnue</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Territoiremisenréserve20.png" /></td><td>Territoire mis en réserve</td></tr></table>'}]},
-            {label: '<i class="fas fa-school" style="color:rgb(229,182,54); text-shadow:0 0 1px #232323;"></i> Ecoles', layer: cluster_Ecoles_4},
-            {label: '<i class="fas fa-plane" style="color:#000;"></i> Transport_aerien', layer: layer_Transport_aerien_3},
-            {label: '<img src="legend/Traite_moderne_2_0.png" /> Traite_moderne', layer: layer_Traite_moderne_2},
-            {label: '<img src="legend/Routes_1.png" /> Routes', layer: layer_Routes_1},
-            {label: "OSM Standard", layer: layer_OSMStandard_0, radioGroup: 'bm' },]
+            {label: '<span class="groupe-legende">Imagerie aérienne</span>', collapsed: false, children: [
+                {label: 'Imagerie historique (1948-1967)', layer: layer_HistoriquesVillages, collapsed: true,
+                    children: villages_historiques.map(function (v, i) {
+                        return {label: '<a href="#" onclick="return zoomVillageHistorique(' + i + ');">' + v.nom + '</a> (' + v.annee + ', ' +
+                            (v.proprietaire === 'Gouvernement du Canada' ? 'Photothèque nationale de l’air, RNCan' : 'Gouvernement du Québec') + ')'};
+                    })},
+                {label: 'Orthophotos récentes (2021-2024)', layer: layer_OrthosVillages, collapsed: true,
+                    children: villages_orthos.map(function (v, i) {
+                        return {label: '<a href="#" onclick="return zoomVillage(' + i + ');">' + v.nom + '</a> (' + v.annee + ')'};
+                    })},
+                {label: 'Photos obliques (2011-2015)', layer: layer_PhotosNord, collapsed: true, children: [{label: '<img src="https://geoegl.msp.gouv.qc.ca/ws/mffpecofor.fcgi?version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=nord_photo_oblique&format=image/png&STYLE=default" />'}]},
+            ]},
+            {label: '<span class="groupe-legende">Villages du Nunavik</span>', collapsed: false, children: [
+                {label: '<span class="icone-legende"><img src="legend/Villages_nordiques_13.png" /></span>Empreintes des villages', layer: layer_Villages_nordiques_13},
+                {label: '<span class="icone-legende"><img src="legend/Batiments_villages_7.png" /></span>Bâtiments des villages', layer: layer_Batiments_villages_7},
+                {label: '<span class="icone-legende"><img src="legend/Equipements_villages_11.png" /></span>Équipements des villages', layer: layer_Equipements_villages_11},
+                {label: 'Catégories de terres', layer: layer_categories_terres_nunavik_16, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieI0.png" /></td><td>Terre de catégorie I</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIspeciale1.png" /></td><td>Terre de catégorie I-speciale</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIA2.png" /></td><td>Terre de catégorie IA</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIB3.png" /></td><td>Terre de catégorie IB</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIBN4.png" /></td><td>Terre de catégorie IB-N</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIBspeciale5.png" /></td><td>Terre de catégorie IB-speciale</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieII6.png" /></td><td>Terre de catégorie II</td></tr><tr><td style="text-align: center;"><img src="legend/categories_terres_nunavik_16_TerredecategorieIIN7.png" /></td><td>Terre de catégorie II-N</td></tr></table>'}]},
+            ]},
+            {label: '<span class="groupe-legende">Communautés et services</span>', collapsed: false, children: [
+                {label: '<span class="icone-legende"><img src="legend/Communautes_popul2025_8.png" /></span>Communautés et population (2025)', layer: layer_Communautes_popul2025_8},
+                {label: '<span class="icone-legende"><i class="fas fa-school" style="color:rgb(229,182,54); text-shadow:0 0 1px #232323;"></i></span>Écoles', layer: cluster_Ecoles_4},
+                {label: 'Toponymes inuktitut et innu', layer: layer_Toponymes_innus_10, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Entitéanthropique0.png" /></td><td>Entité anthropique</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Entitéassociéeàlavégétation1.png" /></td><td>Entité associée à la végétation</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Entitéhydrique2.png" /></td><td>Entité hydrique</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Entitésouterraine3.png" /></td><td>Entité souterraine</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Entitéterrestre4.png" /></td><td>Entité terrestre</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Lieuhabité5.png" /></td><td>Lieu habité</td></tr><tr><td style="text-align: center;"><img src="legend/Toponymes_innus_10_Régionadministrative6.png" /></td><td>Région administrative</td></tr></table>'}]},
+            ]},
+            {label: '<span class="groupe-legende">Transport</span>', collapsed: false, children: [
+                {label: '<span class="icone-legende"><img src="legend/Routes_1.png" /></span>Routes', layer: layer_Routes_1},
+                {label: '<span class="icone-legende"><img src="legend/Chemins_forestiers_9.png" /></span>Chemins forestiers', layer: layer_Chemins_forestiers_9},
+                {label: '<span class="icone-legende"><i class="fas fa-plane" style="color:#000;"></i></span>Transport aérien', layer: layer_Transport_aerien_3},
+                {label: '<span class="icone-legende"><img src="legend/Traffic_maritime_nord_15.png" /></span>Trafic maritime nordique', layer: layer_Traffic_maritime_nord_15},
+            ]},
+            {label: '<span class="groupe-legende">Territoire et environnement</span>', collapsed: false, children: [
+                {label: '<span class="icone-legende"><img src="legend/Traite_moderne_2_0.png" /></span>Traités modernes', layer: layer_Traite_moderne_2},
+                {label: 'Aires protégées', layer: layer_Aires_protegees_5, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Autresmesuresdeconservationefficaces0.png" /></td><td>Autres mesures de conservation efficaces</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Écosystèmeforestierexceptionnel1.png" /></td><td>Écosystème forestier exceptionnel</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Habitatduneespècefloristiquemenacéeouvulnérable2.png" /></td><td>Habitat d\'une espèce floristique menacée ou vulnérable</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Habitatfaunique3.png" /></td><td>Habitat faunique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Milieunatureldeconservationvolontaire4.png" /></td><td>Milieu naturel de conservation volontaire</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcdelaCommissiondelacapitalenationaleCanada5.png" /></td><td>Parc de la Commission de la capitale nationale (Canada)</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcmarinduSaguenaySaintLaurent6.png" /></td><td>Parc marin du Saguenay - Saint-Laurent</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcnationalduQuébec7.png" /></td><td>Parc national du Québec</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_ParcnationaletréservedeparcnationalduCanada8.png" /></td><td>Parc national et réserve de parc national du Canada</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Paysagehumanisé9.png" /></td><td>Paysage humanisé</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Refugebiologique10.png" /></td><td>Refuge biologique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Refugedoiseauxmigrateurs11.png" /></td><td>Refuge d\'oiseaux migrateurs</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Refugefaunique12.png" /></td><td>Refuge faunique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réserveaquatique13.png" /></td><td>Réserve aquatique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservedebiodiversité14.png" /></td><td>Réserve de biodiversité</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservedeterritoireauxfinsdaireprotégée15.png" /></td><td>Réserve de territoire aux fins d\'aire protégée</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réserveécologique16.png" /></td><td>Réserve écologique</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservemarine17.png" /></td><td>Réserve marine</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservenationaledefaune18.png" /></td><td>Réserve nationale de faune</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Réservenaturellereconnue19.png" /></td><td>Réserve naturelle reconnue</td></tr><tr><td style="text-align: center;"><img src="legend/Aires_protegees_5_Territoiremisenréserve20.png" /></td><td>Territoire mis en réserve</td></tr></table>'}]},
+                {label: 'Domaines bioclimatiques', layer: layer_Domaines_bioclimatiques_6, collapsed: true, children: [{label: '<table><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Érablièreàbouleaujaune0.png" /></td><td>Érablière à bouleau jaune</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Érablièreàcaryercordiforme1.png" /></td><td>Érablière à caryer cordiforme</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Érablièreàtilleul2.png" /></td><td>Érablière à tilleul</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_GolfeduSaintLaurent3.png" /></td><td>Golfe du Saint-Laurent</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Pessièreàlichens4.png" /></td><td>Pessière à lichens</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Pessièreàmousses5.png" /></td><td>Pessière à mousses</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Sapinièreàbouleaublanc6.png" /></td><td>Sapinière à bouleau blanc</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Sapinièreàbouleaujaune7.png" /></td><td>Sapinière à bouleau jaune</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Toundraarctiquearbustive8.png" /></td><td>Toundra arctique arbustive</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Toundraarctiqueherbacée9.png" /></td><td>Toundra arctique herbacée</td></tr><tr><td style="text-align: center;"><img src="legend/Domaines_bioclimatiques_6_Toundraforestière10.png" /></td><td>Toundra forestière</td></tr></table>'}]},
+                {label: '<span class="icone-legende"><img src="legend/Rivieres_nordiques_14.png" /></span>Rivières nordiques', layer: layer_Rivieres_nordiques_14},
+            ]},
+            {label: '<span class="groupe-legende">Fond de carte</span>', collapsed: false, children: [
+                {label: 'OpenStreetMap', layer: layer_OSMStandard_0, radioGroup: 'bm' },
+            ]},
+        ];
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
@@ -1937,6 +1959,15 @@
             collapsed: false, 
         });
         lay.addTo(map);
+        // Titre en haut de la légende
+        (function () {
+            var liste = lay.getContainer().querySelector('.leaflet-control-layers-list');
+            var titre = L.DomUtil.create('div', 'titre-legende');
+            titre.innerHTML = 'Légende et couches disponibles';
+            liste.insertBefore(titre, liste.firstChild);
+        })();
+        // Échelle dynamique (km), en bas à gauche
+        L.control.scale({position: 'bottomleft', metric: true, imperial: false, maxWidth: 150}).addTo(map);
 		document.addEventListener("DOMContentLoaded", function() {
             // set new Layers List height which considers toggle icon
             function newLayersListHeight() {
