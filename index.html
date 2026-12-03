@@ -150,6 +150,10 @@
             border-color: #2d3a43; color: #2d3a43; background: rgba(255,255,255,0.85);
             font: 11px "Segoe UI", Roboto, Arial, sans-serif;
         }
+        .echelle-lat {
+            margin-top: 1px; font: 10px "Segoe UI", Roboto, Arial, sans-serif; color: #2d3a43;
+            text-shadow: 0 0 2px #fff, 0 0 2px #fff;
+        }
         </style>
         <title></title>
     </head>
@@ -2004,8 +2008,40 @@
             titre.innerHTML = 'Légende et couches disponibles';
             liste.insertBefore(titre, liste.firstChild);
         })();
-        // Échelle dynamique (km), en bas à gauche
-        L.control.scale({position: 'bottomleft', metric: true, imperial: false, maxWidth: 150}).addTo(map);
+        // Échelle dynamique (km), en bas à gauche.
+        // En projection Web Mercator, la longueur d'un kilomètre à l'écran varie avec la latitude
+        // (ex. au zoom du Québec entier : ~290 km en haut de la carte contre ~760 km en bas pour la même barre).
+        // L'échelle est donc calculée à la latitude du curseur (ou du centre de la carte), indiquée sous la barre.
+        var EchelleLatitude = L.Control.Scale.extend({
+            onAdd: function (map) {
+                var conteneur = L.Control.Scale.prototype.onAdd.call(this, map);
+                this._texteLat = L.DomUtil.create('div', 'echelle-lat', conteneur);
+                map.on('mousemove', this._suivreCurseur, this);
+                map.on('mouseout', this._revenirCentre, this);
+                this._update();
+                return conteneur;
+            },
+            onRemove: function (map) {
+                L.Control.Scale.prototype.onRemove.call(this, map);
+                map.off('mousemove', this._suivreCurseur, this);
+                map.off('mouseout', this._revenirCentre, this);
+            },
+            _suivreCurseur: function (e) { this._y = e.containerPoint.y; this._update(); },
+            _revenirCentre: function () { this._y = null; this._update(); },
+            _update: function () {
+                var map = this._map;
+                var y = (this._y != null) ? this._y : map.getSize().y / 2;
+                var gauche = map.containerPointToLatLng([0, y]);
+                var droite = map.containerPointToLatLng([this.options.maxWidth, y]);
+                this._updateScales(map.distance(gauche, droite));
+                if (this._texteLat) {
+                    var lat = gauche.lat;
+                    this._texteLat.innerHTML = 'à ' + Math.abs(lat).toFixed(0) + '° ' + (lat >= 0 ? 'N' : 'S') +
+                        (this._y != null ? ' (curseur)' : ' (centre)');
+                }
+            }
+        });
+        new EchelleLatitude({position: 'bottomleft', metric: true, imperial: false, maxWidth: 150}).addTo(map);
         // Popups : bandeau de titre avec le nom de la couche (tel qu'affiché dans la légende)
         var nomsCouches = new Map();
         (function parcourir(noeuds) {
