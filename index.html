@@ -243,6 +243,40 @@
         // Masquée à l'ouverture (activable dans la légende)
         function zoomVillage(i) { map.fitBounds(villages_orthos[i].bornes); return false; }
 
+        // Imagerie historique la plus ancienne de chaque village (1948 à 1967), diffusée par Takuvuq (Geoselec)
+        // sous forme de tuiles XYZ (images COG) : https://takuvuq.geoselec.com/
+        var villages_historiques = [
+            {nom: "Akulivik", annee: 1956, zmax: 16, proprietaire: "Gouvernement du Canada", bornes: [[60.7946, -78.2435], [60.8775, -78.0518]], cog: "s3://geoselec-cogs/Akulivik/Akulivik_1956.3857.cog.tif"},
+            {nom: "Aupaluk", annee: 1953, zmax: 16, proprietaire: "Gouvernement du Canada", bornes: [[59.1851, -69.7289], [59.4123, -69.4057]], cog: "s3://geoselec-cogs/Aupaluk/Aupaluk_1953.3857.cog.tif"},
+            {nom: "Inukjuak", annee: 1955, zmax: 16, proprietaire: "Gouvernement du Canada", bornes: [[58.4298, -78.3138], [58.5705, -77.9373]], cog: "s3://geoselec-cogs/Inukjuak/Inukjuak_1955.3857.cog.tif"},
+            {nom: "Ivujivik", annee: 1958, zmax: 16, proprietaire: "Gouvernement du Canada", bornes: [[62.3672, -78.1409], [62.4495, -77.6371]], cog: "s3://geoselec-cogs/Ivujivik/Ivujivik_1958.3857.cog.tif"},
+            {nom: "Kangiqsualujjuaq", annee: 1964, zmax: 18, proprietaire: "Gouvernement du Canada", bornes: [[58.6715, -66.058], [58.7144, -65.8693]], cog: "s3://geoselec-cogs/Kangiqsuakujjuaq/Kangiqsualujjuaq_1964.3857.cog.tif"},
+            {nom: "Kangiqsujuaq", annee: 1958, zmax: 16, proprietaire: "Gouvernement du Canada", bornes: [[61.5532, -72.172], [61.6344, -71.7377]], cog: "s3://geoselec-cogs/Kangiqsujuaq/Kangiqsujuaq_1958.3857.cog.tif"},
+            {nom: "Kangirsuk", annee: 1967, zmax: 20, proprietaire: "Gouvernement du Québec", bornes: [[60.0119, -70.0953], [60.0369, -69.983]], cog: "s3://geoselec-cogs/Kangirsuk/Kangirsuk_1967.3857.cog.tif"},
+            {nom: "Kuujjuaq", annee: 1967, zmax: 20, proprietaire: "Gouvernement du Québec", bornes: [[58.0655, -68.4687], [58.138, -68.3759]], cog: "s3://geoselec-cogs/Kuujjuaq/Kuujjuaq_1967.3857.cog.tif"},
+            {nom: "Kuujjuarapik", annee: 1954, zmax: 17, proprietaire: "Gouvernement du Canada", bornes: [[55.2611, -77.8046], [55.3485, -77.617]], cog: "s3://geoselec-cogs/Kuujjuaraapik/Kuujjuarapik_1954.3857.cog.tif"},
+            {nom: "Puvirnituq", annee: 1955, zmax: 16, proprietaire: "Gouvernement du Canada", bornes: [[59.964, -77.5168], [60.1012, -77.1799]], cog: "s3://geoselec-cogs/Puvirnituq/Puvirnituq_1955.3857.cog.tif"},
+            {nom: "Quaqtaq", annee: 1953, zmax: 16, proprietaire: "Gouvernement du Canada", bornes: [[60.9632, -69.7057], [61.0834, -69.4586]], cog: "s3://geoselec-cogs/Quaqtaq/Quaqtaq_1953.3857.cog.tif"},
+            {nom: "Salluit", annee: 1957, zmax: 16, proprietaire: "Gouvernement du Canada", bornes: [[62.143, -75.8758], [62.2217, -75.3913]], cog: "s3://geoselec-cogs/Salluit/Salluit_1957.3857.cog.tif"},
+            {nom: "Tasiujaq", annee: 1948, zmax: 17, proprietaire: "Gouvernement du Québec", bornes: [[58.6272, -70.0611], [58.7948, -69.7797]], cog: "s3://geoselec-cogs/Tasiujaq/Tasiujaq_1948.3857.cog.tif"},
+            {nom: "Umiujaq", annee: 1957, zmax: 17, proprietaire: "Gouvernement du Québec", bornes: [[56.5159, -76.6846], [56.5847, -76.3446]], cog: "s3://geoselec-cogs/Umiujaq/Umijuaq_1957.3857.cog.tif"}
+        ];
+        map.createPane('pane_Historiques');
+        map.getPane('pane_Historiques').style.zIndex = 400;   // au-dessus du fond OSM et des orthophotos récentes, sous les autres couches
+        var layer_HistoriquesVillages = L.layerGroup(villages_historiques.map(function (v) {
+            return L.tileLayer('https://po44skkpif.execute-api.ca-central-1.amazonaws.com/cog/tiles/WebMercatorQuad/{z}/{x}/{y}?url=' + v.cog, {
+                pane: 'pane_Historiques',
+                bounds: v.bornes,           // tuiles demandées seulement sur l'emprise de l'image
+                minZoom: 9,
+                maxZoom: 28,
+                maxNativeZoom: v.zmax,      // au-delà, les tuiles sont agrandies
+                attribution: 'Imagerie historique ' + v.nom + ' ' + v.annee + ' &copy; ' + v.proprietaire +
+                             ', diffusée par <a href="https://takuvuq.geoselec.com/" target="_blank">Takuvuq</a>'
+            });
+        }));
+        // Masquée à l'ouverture (activable dans la légende)
+        function zoomVillageHistorique(i) { map.fitBounds(villages_historiques[i].bornes); return false; }
+
         // Couche WMS du MRNF : banque de photos obliques du Nord québécois
         var wms_url_MRNF = 'https://geoegl.msp.gouv.qc.ca/ws/mffpecofor.fcgi';
         map.createPane('pane_PhotosNord');
@@ -1810,6 +1844,10 @@
         bounds_group.addLayer(layer_categories_terres_nunavik_16);
         // map.addLayer(layer_categories_terres_nunavik_16);
         var overlaysTree = [
+            {label: 'Imagerie historique des 14 villages (1948-1967)', layer: layer_HistoriquesVillages, collapsed: true,
+                children: villages_historiques.map(function (v, i) {
+                    return {label: '<a href="#" onclick="return zoomVillageHistorique(' + i + ');">' + v.nom + '</a> (' + v.annee + ')'};
+                })},
             {label: 'Orthophotos des 14 villages (2021-2024)', layer: layer_OrthosVillages, collapsed: true,
                 children: villages_orthos.map(function (v, i) {
                     return {label: '<a href="#" onclick="return zoomVillage(' + i + ');">' + v.nom + '</a> (' + v.annee + ')'};
